@@ -1,0 +1,27 @@
+movieticket/                 # Project root
+│
+├── movieticket/             # Project settings folder
+│   ├── __init__.py
+│   ├── settings.py          # ← Put DATABASES config here
+│   ├── urls.py
+│   └── wsgi.py
+│
+├── booking/                 # Your Django app
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py            # ← Models code here
+│   ├── signals.py           # ← Signals code here
+│   ├── forms.py             # ← Forms code here
+│   ├── views.py             # ← Views code here
+│   ├── urls.py              # ← App-level URLs here
+│   ├── templates/
+│   │   └── booking/         # HTML templates go here
+│   │       ├── movie_list.html
+│   │       ├── show_list.html
+│   │       ├── select_seats.html
+│   │       └── success.html
+│   └── migrations/          # Auto-created when you run `makemigrations`
+│
+├── manage.py
+└── requirements.txt

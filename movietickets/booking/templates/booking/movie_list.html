@@ -1,0 +1,29 @@
+{% extends 'booking/base.html' %}
+{% load static %}
+
+{% block title %}Available Movies{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center">🎬 Available Movies</h2>
+
+<div class="row">
+    {% for movie in movies %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                
+                {% if movie.poster %}
+                    <img src="{{ movie.poster.url }}" class="card-img-top" alt="{{ movie.title }}"style="height: 300px; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'default_poster.jpg' %}" class="card-img-top" alt="No poster"style="height: 300px; object-fit: cover;">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ movie.title }}</h5>
+                    <p class="card-text">{{ movie.description|truncatewords:20 }}</p>
+                    <a href="{% url 'booking:show_list' movie.id %}" class="btn btn-primary">View Shows</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

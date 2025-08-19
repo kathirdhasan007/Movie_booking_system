@@ -1,0 +1,48 @@
+{% extends 'booking/base.html' %}
+{% block title %}Shows for {{ movie.title }}{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center text-warning">
+    🎬 Shows for <span class="text-info">{{ movie.title }}</span>
+</h2>
+
+<div class="row g-4">
+    {% for show in shows %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm h-100 border-0 show-card">
+                <div class="card-body">
+                    <span class="badge bg-dark mb-2">
+                        🕒 {{ show.start_time|date:"D, M d Y H:i" }}
+                    </span>
+                    <h5 class="card-title text-primary">{{ show.screen.theater.name }}</h5>
+                    <p class="card-text">
+                        <strong>Screen:</strong> {{ show.screen.name }}
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-end">
+                    <a href="{% url 'booking:select_seats' show.id %}" class="btn btn-success">
+                        🎟️ Book Seats
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-warning text-center shadow-sm">
+                😔 No shows available for this movie right now.
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<style>
+    .show-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 12px;
+    }
+    .show-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}
